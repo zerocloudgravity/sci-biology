@@ -1,0 +1,134 @@
+{
+  "schema_version": "zcg-node-v1",
+  "layer_id": "sci-biology",
+  "layer_role": "knowledge",
+  "precedence": 20,
+  "entity_kind": "open-source",
+  "governing_root_id": "sci-biology",
+  "visibility": "public",
+  "stewardship_stage": "public-community",
+  "public_url": "https://github.com/zerocloudgravity/sci-biology.git",
+  "canonical_authority_url": "https://github.com/consortium-sci/sci-biology.git",
+  "description": "Biological Sciences Knowledge Corpus (Molecular, Cellular, Microbiology, Botany & Ecology)",
+  "upstream_layer": {
+    "layer_id": "zerocloudgravity/zero-cloud-gravity",
+    "repository": "https://github.com/zerocloudgravity/zero-cloud-gravity.git",
+    "branch": "master"
+  },
+  "mounted_layers_dir": "layers",
+  "mounted_layers": [],
+  "default_stack_templates": [
+    "science-base",
+    "scientific-methodology",
+    "knowledge-wiki",
+    "sci-biology"
+  ],
+  "baseline_guardrails": [
+    "Enforce sci-biology E3..E1 primary-source citation_receipt integrity"
+  ],
+  "surface_bindings": [
+    {
+      "binding_id": "sci-biology-surface-binding",
+      "description": "Biological Sciences Knowledge Corpus (Molecular, Cellular, Microbiology, Botany & Ecology)",
+      "mode": "authoritative",
+      "target_globs": [
+        "*"
+      ],
+      "architectural_planes": [
+        "*"
+      ],
+      "scopes": [
+        "*"
+      ],
+      "traits": [
+        "*"
+      ],
+      "default_resolution": "L2",
+      "invariants": [
+        "Enforce sci-biology (context-stack) rules and canonical assets"
+      ],
+      "rule_files": [
+        "templates/sci-biology/rules/sci-biology.md"
+      ],
+      "canonical_templates": [
+        "templates/sci-biology/skills/sci-biology-guide/SKILL.md",
+        "templates/sci-biology/assets/canonical_snippet.md"
+      ],
+      "ephemeral_fork_policy": {
+        "bot_role": "sci-biology-guardian",
+        "trigger": "on_surface_match",
+        "model_tier": "inherit",
+        "access_mode": "strictly-read-only",
+        "mount_templates": [
+          "sci-biology"
+        ],
+        "resolution": "L2",
+        "ttl_seconds": 300,
+        "handback_contract": "4-channel-digest+rcap1"
+      }
+    }
+  ],
+  "environments": {
+    "dev": {
+      "description": "Local sci-biology curation workspace",
+      "access_mode": "read-write-local",
+      "default_guardrails": [
+        "Verify sci-biology primary citations"
+      ]
+    },
+    "tst": {
+      "description": "Validation environment for sci-biology",
+      "access_mode": "read-and-test-trigger",
+      "default_guardrails": [
+        "Verify sci-biology rcap1 capsules"
+      ]
+    },
+    "stg": {
+      "description": "Staging audit for sci-biology",
+      "access_mode": "strictly-read-only",
+      "default_guardrails": [
+        "Audit sci-biology citation drift"
+      ]
+    },
+    "pro": {
+      "description": "Canonical public corpus for sci-biology",
+      "access_mode": "strictly-read-only-audited",
+      "default_guardrails": [
+        "Enforce sci-biology E3..E1 immutability"
+      ]
+    }
+  },
+  "federated_mcps": [],
+  "surface_veracity_mode": "full-open-source",
+  "cockpit_port": 8725,
+  "git_governance": {
+    "capsule_ref_namespace": "refs/zcg/capsules"
+  },
+  "network_egress_policy": {
+    "mode": "curated-allowlist",
+    "allowed_domains": [
+      "github.com",
+      "zerocloudgravity.org",
+      "doi.org",
+      "arxiv.org"
+    ]
+  },
+  "surface_access": {
+    "enabled": true,
+    "default_ring": "R0",
+    "protect_mutating_ops": true
+  },
+  "engine_version": "2.0.0",
+  "source_repo_url": "https://github.com/zerocloudgravity/sci-biology",
+  "knowledge_domain": "scientific-epistemic",
+  "canonical_trunk": "nature",
+  "enabled_plugins": [
+    "knowledge-wiki"
+  ],
+  "enabled_modules": [
+    "docs_reader"
+  ],
+  "expose_on_public_atlas": true,
+  "interaction_language": "en",
+  "artifact_language": "en"
+}
